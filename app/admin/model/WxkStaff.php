@@ -229,7 +229,7 @@ class WxkStaff extends BasicModel
         $where       = [];
 
         if (is_exists($param['code'])){
-            $where[] = ['id', 'in', implode(',', $this->where("find_in_set({$param['code']}, department_id)")->column('id'))];
+            $where[] = ['id', 'in', implode(',', $this->where("find_in_set(" . (int)$param['code'] . ", department_id)")->column('id'))];
         }
 
         $list        = $this->where($where)->select()->toArray();
